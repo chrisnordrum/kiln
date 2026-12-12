@@ -130,13 +130,17 @@ those bug classes stop existing rather than being caught.
 
 ## Try it
 
-Needs Go 1.27 or later.
+Download a binary for macOS, Linux or Windows from
+[Releases](https://github.com/chrisnordrum/kiln/releases/latest). The macOS
+binary is not notarized, so clear the download flag once with
+`xattr -d com.apple.quarantine ./kiln` before running it. Or, with Go 1.27 or
+later:
 
 ```
 go install github.com/chrisnordrum/kiln/cmd/kiln@latest
 ```
 
-Or from a clone, which is where the examples are:
+Or build from a clone, which is where the examples are:
 
 ```
 go build -o kiln ./cmd/kiln
@@ -171,8 +175,13 @@ has to be told to read it.
 Human maintainability is explicitly traded away. Not for marketing sites (no
 static export) or canvas/drag UIs (a server round-trip per interaction).
 
-[CLAUDE.md](CLAUDE.md) is the contributor guide — for agents and people alike —
-including the design decisions that look like mistakes and why they are not.
+## Contributing
+
+Bug reports, example apps and agent runs against the language are the most
+useful things right now. [CONTRIBUTING.md](CONTRIBUTING.md) says what helps and
+what will be turned down, and [CLAUDE.md](CLAUDE.md) is the contributor guide,
+for agents and people alike, including the design decisions that look like
+mistakes and why they are not.
 
 ## License
 
