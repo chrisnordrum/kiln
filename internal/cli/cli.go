@@ -5,6 +5,7 @@ import (
 	"flag"
 	"fmt"
 	"io"
+	"runtime/debug"
 	"sort"
 	"strings"
 
@@ -12,8 +13,20 @@ import (
 	"github.com/chrisnordrum/kiln/internal/docs"
 )
 
-// Version is the build version, overridden at link time.
+// Version is the build version, overridden at link time. A build without
+// -ldflags falls back to the module version, so `go install ...@v0.1.0`
+// reports v0.1.0 rather than dev.
 var Version = "dev"
+
+func version() string {
+	if Version != "dev" {
+		return Version
+	}
+	if bi, ok := debug.ReadBuildInfo(); ok && bi.Main.Version != "" && bi.Main.Version != "(devel)" {
+		return bi.Main.Version
+	}
+	return Version
+}
 
 // Command is one kiln subcommand. Phase records the build phase that lands it;
 // a command with a nil Run is documented but not yet implemented, which keeps
@@ -55,7 +68,7 @@ func Run(args []string, out, errw io.Writer) int {
 		return 0
 	}
 	if args[0] == "version" || args[0] == "--version" {
-		fmt.Fprintln(out, Version)
+		fmt.Fprintln(out, version())
 		return 0
 	}
 	cmd, ok := commands[args[0]]
