@@ -1,0 +1,26 @@
+name: Language change
+description: Propose something the language should be able to say, or stop saying
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The reference is capped at 3,000 tokens and the cap does not move, so a new feature has to earn its place, and sometimes displace another. Please read CONTRIBUTING.md § *What will be turned down* first.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What can't be said today
+      description: The real program you were writing, and where the language stopped you or made you write something wrong. A workaround you were forced into is good evidence.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: The reference entry you'd add
+      description: Write it the way it would appear in `kiln docs`. Language changes start from the reference, not from the code.
+      render: markdown
+  - type: textarea
+    id: cost
+    attributes:
+      label: What it costs
+      description: Roughly how many tokens it adds to the reference, and what it could replace or remove.

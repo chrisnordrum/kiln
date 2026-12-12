@@ -1,0 +1,47 @@
+name: Bug
+description: kiln did the wrong thing, or a program checked clean and was still wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The most useful bug here is a program that `kiln check` passes and that is still wrong: a dead link, a button that always denies, a wrong total. The smaller the program, the faster it gets fixed.
+  - type: input
+    id: version
+    attributes:
+      label: kiln version
+      description: Output of `kiln version`
+      placeholder: v0.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: program
+    attributes:
+      label: The smallest program that shows it
+      description: The .kiln files involved, or a link to a repo. Trim everything that is not needed to reproduce it.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: What you ran, and what it printed
+      description: The command and its full output. For diagnostics, `kiln check --json` is even better.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected instead
+    validations:
+      required: true
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Who wrote the program?
+      description: Bugs an agent walks into are as important as ones a person finds.
+      options:
+        - A person
+        - A coding agent
+        - Both
